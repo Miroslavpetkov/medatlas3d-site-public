@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "Med Simulation 3D",
+  "short_name": "MedSim 3D",
+  "description": "Интерактивен 3D атлас, физиология на живо и тестове за студенти по медицина. An interactive 3D atlas, live physiology and tests for medical students.",
+  "lang": "bg",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "categories": ["education", "medical"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "3D тяло", "short_name": "3D тяло", "description": "Цялото тяло в 3D", "url": "./#atlas", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Тестове", "short_name": "Тестове", "description": "Тестове, изпит и „Познай структурата“", "url": "./#tests", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Преговор днес", "short_name": "Преговор", "description": "Структурите за преговор днес", "url": "./#identify/review", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "screens/phone-home.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Начало" },
+    { "src": "screens/phone-atlas.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Цялото тяло в 3D" },
+    { "src": "screens/desktop-home.webp", "sizes": "1280x800", "type": "image/webp", "form_factor": "wide", "label": "Начало на компютър" }
+  ]
+}

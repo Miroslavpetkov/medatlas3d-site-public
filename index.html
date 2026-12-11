@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1120" />
+    <meta name="description" content="Med Simulation 3D: explore the human body and medical procedures in interactive 3D, in Bulgarian, English and Latin. Educational use only." />
+    <title>Med Simulation 3D</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MedSim 3D" />
+    <meta name="application-name" content="Med Simulation 3D" />
+    <link rel="icon" type="image/png" href="./icons/favicon-64.png" />
+      <script>try{if(localStorage.getItem('medatlas-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+    <script type="module" crossorigin src="./assets/main-C6Evmm5P.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-BvD0aLqf.css">
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true">
+      <div class="sp-inner">
+        <img class="sp-logo" src="./icons/logo-128.png" alt="" />
+        <div class="sp-name">Med Simulation <i>3D</i></div>
+        <svg class="sp-ecg" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20h70l6-14 7 28 6-21 5 7h12l5 12 7-30 6 18 5-6h106" /></svg>
+      </div>
+    </div>
+    <aside id="sidebar">
+      <div class="brand">
+        <button class="logo-btn" data-home aria-label="Home"><img class="logo" src="./icons/logo-128.png" alt="" /><b>Med Simulation <i>3D</i></b></button>
+        <div class="lang" role="group" aria-label="Language"><button data-lang="bg">БГ</button><button data-lang="en">EN</button></div>
+        <button id="close-side" class="icon only-mobile" aria-label="Close menu" data-ico="close"></button>
+      </div>
+      <div class="search-wrap"><span class="s-ico" data-ico="search"></span><input id="search" type="search" autocomplete="off" /><button id="search-cancel" type="button" data-i18n="cancel"></button></div>
+      <div id="results" class="hidden"></div>
+      <nav class="side-nav" aria-label="Sections">
+        <button data-nav="home" data-goto="home"><span class="qi" data-ico="home"></span><b data-i18n="tabHome"></b></button>
+        <button data-nav="atlas" data-goto="atlas"><span class="qi" data-ico="body"></span><b data-i18n="tabAtlas"></b></button>
+        <button data-nav="tests" data-goto="tests"><span class="qi" data-ico="quiz"></span><b data-i18n="tabTests"></b></button>
+        <button data-nav="profile" data-goto="profile"><span class="qi" data-ico="profile"></span><b data-i18n="tabProfile"></b></button>
+      </nav>
+      <h5 class="side-h" data-i18n="sideAtlas"></h5>
+      <nav id="catalog"></nav>
+      <button id="theme-toggle" class="quiz-link theme-link" type="button"></button>
+      <p class="disclaimer"><span data-i18n="disclaimer"></span> <button class="linkbtn" type="button" data-goabout data-i18n="aboutLink"></button> · <button class="linkbtn" type="button" data-golegal="privacy" data-i18n="privacyLink"></button> · <button class="linkbtn" type="button" data-golegal="terms" data-i18n="termsLink"></button></p>
+    </aside>
+    <div id="scrim"></div>
+
+    <main id="stage">
+      <canvas id="view"></canvas>
+      <div id="labels"></div>
+      <div id="real-load" aria-live="polite"><span class="spin"></span><span data-i18n="loadingModel"></span></div>
+      <div id="tooltip" class="hidden"></div>
+
+      <header id="topbar">
+        <button id="open-side" class="icon only-mobile" aria-label="Menu" data-ico="menu"></button>
+        <div class="title"><small id="t-cat"></small><h1 id="t-title">Med Simulation 3D</h1><div id="t-sub"></div></div>
+        <div class="tools">
+          <button id="b-pins" class="hidden" aria-pressed="true" title="Pins / Точки"><span data-ico="pins"></span> <em data-i18n="pins"></em></button>
+          <button id="b-reset"><span data-ico="reset"></span> <em data-i18n="view"></em></button>
+          <button id="b-labels" aria-pressed="false"><span data-ico="labels"></span> <em data-i18n="labels"></em></button>
+          <button id="b-isolate" aria-pressed="false"><span data-ico="isolate"></span> <em data-i18n="isolate"></em></button>
+          <button id="b-cut" aria-pressed="false"><span data-ico="cut"></span> <em data-i18n="cutaway"></em></button>
+          <input id="cut-pos" type="range" min="-1" max="1" step="0.01" value="0" class="hidden" aria-label="Cut position" />
+        </div>
+        <button id="lang-m" class="only-mobile" type="button" aria-label="Language"></button>
+      </header>
+      <button id="b-reset-m" class="only-mobile" type="button" data-ico="reset"></button>
+      <div id="layers"></div>
+
+      <section id="panel">
+        <button id="sheet-handle" class="only-mobile" aria-label="Resize panel"><span></span></button>
+        <div id="sheet-head" role="button" tabindex="0">
+          <div class="sh-title"><b id="sh-name"></b><small id="sh-sub"></small></div>
+          <div id="sh-kpis" class="kpis"></div>
+        </div>
+        <div class="tabs">
+          <button data-tab="ctl" class="only-mobile"><span class="tab-ico" data-ico="function"></span><em data-i18n="controls"></em></button>
+          <button data-tab="info" class="active"><span class="tab-ico" data-ico="book"></span><em data-i18n="explore"></em></button>
+          <button data-tab="steps"><span class="tab-ico" data-ico="mechanism"></span><em data-i18n="steps"></em></button>
+          <button data-tab="quiz"><span class="tab-ico" data-ico="quiz"></span><em data-i18n="quiz"></em></button>
+          <button id="panel-toggle" class="icon only-desktop" aria-label="Collapse panel">–</button>
+        </div>
+        <div id="tab-info" class="tab">
+          <div id="info-card"></div>
+          <div id="parts"></div>
+        </div>
+        <div id="tab-ctl" class="tab hidden"></div>
+        <div id="tab-steps" class="tab hidden"></div>
+        <div id="tab-quiz" class="tab hidden"></div>
+      </section>
+
+      <footer id="anim" class="hidden">
+        <button id="b-play">❚❚</button>
+        <span id="anim-label"></span>
+        <div class="speeds"><button data-speed="0.25">¼×</button><button data-speed="0.5">½×</button><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button></div>
+      </footer>
+
+      <div id="home" class="hidden">
+        <div class="home-inner">
+          <div id="hub" class="hub"></div>
+          <footer class="home-foot">
+            <p data-i18n="disclaimerLong"></p>
+            <p class="home-links"><button class="linkbtn" type="button" data-goabout data-i18n="aboutLink"></button> · <button class="linkbtn" type="button" data-golegal="privacy" data-i18n="privacyLink"></button> · <button class="linkbtn" type="button" data-golegal="terms" data-i18n="termsLink"></button></p>
+          </footer>
+        </div>
+      </div>
+      <nav id="tabbar" aria-label="Sections">
+        <button data-go="home" class="on"><span data-ico="home"></span><em data-i18n="tabHome"></em></button>
+        <button data-go="atlas"><span data-ico="body"></span><em data-i18n="tabAtlas"></em></button>
+        <button data-go="tests"><span data-ico="quiz"></span><em data-i18n="tabTests"></em></button>
+        <button data-go="profile"><span data-ico="profile"></span><em data-i18n="tabProfile"></em></button>
+      </nav>
+      <div id="skel-host" class="hidden"></div>
+      <div id="tests-hub" class="hidden"><div class="home-inner hub"></div></div>
+      <div id="profile-hub" class="hidden"><div class="home-inner hub"></div></div>
+      <div id="quizzes" class="hidden"></div>
+      <div id="latin" class="hidden"></div>
+      <div id="exam" class="hidden"></div>
+      <div id="builder" class="hidden"></div>
+      <div id="build" class="hidden"></div>
+      <div id="physio" class="hidden"></div>
+      <div id="phys" class="hidden"></div>
+      <div id="sims" class="hidden"></div>
+      <div id="concept" class="hidden"></div>
+      <div id="sim" class="hidden"></div>
+      <div id="body" class="hidden">
+        <canvas id="body-view"></canvas>
+        <div id="body-tip" class="hidden"></div>
+        <div id="body-pill" class="only-mobile"></div>
+        <button id="body-chip" class="hidden" type="button"></button>
+        <div id="body-tools">
+          <button id="bt-home"><span data-ico="reset"></span> <em data-bi18n="reset"></em></button>
+          <button id="bt-xray" aria-pressed="false"><span data-ico="xray"></span> <em data-bi18n="xray"></em></button>
+          <button id="bt-cut" aria-pressed="false"><span data-ico="cut"></span> <em data-bi18n="cut"></em></button>
+          <button id="bt-apart" aria-pressed="false"><span data-ico="divide"></span> <em data-bi18n="apart"></em></button>
+          <button id="bt-dis" aria-pressed="false"><span data-ico="layers"></span> <em data-bi18n="dissect"></em></button>
+          <button id="bt-sex" type="button"></button>
+        </div>
+        <div id="body-strip" class="b-strip" role="toolbar"></div>
+        <div id="body-cut" class="hidden"></div>
+        <div id="body-dis" class="hidden" role="group"></div>
+        <div id="body-act" class="hidden" role="toolbar"></div>
+        <div id="body-pins" aria-hidden="false"></div>
+        <div id="body-mark" class="hidden"></div>
+        <div id="body-bubble" class="hidden" role="dialog"></div>
+        <div id="body-organ" class="hidden"></div>
+        <div id="body-load" class="hidden"></div>
+        <aside id="body-panel">
+          <button id="body-handle" class="only-mobile" aria-label="Resize panel"><span></span></button>
+          <div id="body-head"></div>
+          <div class="b-scroll">
+            <h5 class="b-sys" data-bi18n="layers"></h5>
+            <div id="body-layers" class="b-sys"></div>
+            <h5 class="b-sys" data-bi18n="presets"></h5>
+            <div id="body-presets" class="b-sys"></div>
+            <div class="search-wrap b-search"><span class="s-ico" data-ico="search"></span><input id="body-search" type="search" autocomplete="off" /></div>
+            <div id="body-tabs" class="tabs">
+              <button data-btab="sys" class="only-mobile"><span class="tab-ico" data-ico="layers"></span><em data-bi18n="layers"></em></button>
+              <button data-btab="tree"><span class="tab-ico" data-ico="spread"></span><em data-bi18n="tree"></em></button>
+              <button data-btab="info"><span class="tab-ico" data-ico="book"></span><em data-bi18n="info"></em></button>
+              <button data-btab="quiz"><span class="tab-ico" data-ico="quiz"></span><em data-bi18n="quiz"></em></button>
+            </div>
+            <div id="body-tabc"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

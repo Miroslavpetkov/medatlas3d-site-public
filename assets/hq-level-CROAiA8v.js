@@ -1,0 +1,1 @@
+function a(e,n){return e>=12&&n>=1500}const t="ma-hq-learned";function r(){try{const e=sessionStorage.getItem(t);return e===null?null:Math.max(0,Math.min(3,Number(e)|0))}catch{return null}}function s(e){try{const n=r();(n===null||e<n)&&sessionStorage.setItem(t,String(e))}catch{}}export{a as g,r as l,s as r};
