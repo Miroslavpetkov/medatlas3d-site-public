@@ -1,0 +1,1 @@
+import{TOPIC_HIDDEN as p}from"./hidden.gen-DZp8P2kY.js";import{T as s}from"./main-D1F2dKTF.js";import"./modulepreload-polyfill-B5Qt9EMX.js";const I=s.map(t=>{const o=[...t.parts];for(const[r,i]of p[t.id]??[])o.splice(r,0,i);return{id:t.id,title:t.title,parts:o}});export{I as TOPIC_NAMES};

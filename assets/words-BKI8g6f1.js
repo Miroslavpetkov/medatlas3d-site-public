@@ -1,0 +1,1 @@
+const t=["да","yes"],r=["няма","none"],a=["НЕСЪВМЕСТИМА","INCOMPATIBLE"],n=s=>String(s??"").trim();function c(s){return t.includes(n(s).toLowerCase())}function i(s){return r.includes(n(s).toLowerCase())}function u(s){const e=n(s).toUpperCase();return a.some(o=>e===o.toUpperCase())}export{c as a,i as b,u as s};
